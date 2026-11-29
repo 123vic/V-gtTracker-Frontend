@@ -1,13 +1,10 @@
 app.component('Inhold', {
+  emits: ['product-info', 'add-to-meal'],
   props: {
     barcode: {
       type: String,
       default: ''
     },
-    grams: {
-      type: Number,
-      default: 0
-    }
   },
   data() {
     return {
@@ -45,16 +42,7 @@ app.component('Inhold', {
         
     addToMeal() {
       if (this.ingrediens) {
-        this.$emit('add-to-meal', {
-          name: this.ingrediens.name,
-          brand: this.ingrediens.brand,
-          barcodeId: this.ingrediens.barcodeId,
-          grams: this.grams,
-          caloriesPer100g: this.ingrediens.caloriesPer100g,
-          proteinPer100g: this.ingrediens.proteinPer100g,
-          kulhydratPer100g: this.ingrediens.kulhydratPer100g,
-          fedtPer100g: this.ingrediens.fedtPer100g
-        })
+        this.$emit('add-to-meal') 
       }
     }
   },

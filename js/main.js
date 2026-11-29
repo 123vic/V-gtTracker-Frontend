@@ -56,17 +56,34 @@ const app = Vue.createApp({
             console.log('Total Carbohydrate updated:', newTotalCarbohydrate);
             this.totalCarbohydrate = newTotalCarbohydrate;
         },
-        addToMeal(item) {
-            this.meal.push(item)
-        }
+        addToMeal() {
+           if (!this.productInfo) return
 
+           this.meal.push({
+           name: this.productInfo.name,
+           grams: this.weight,
+           kcal: this.totalKcal,
+           fat: this.totalFat,
+           protein: this.totalProtein,
+           carbs: this.totalCarbohydrate
+        })
     },
+},
 
     computed: {
         myComputed() {
             return ''
         },
-
-        
+        SumPlate() {
+            return this.meal.reduce((sum, item) => {
+                return {
+                    grams: sum.grams + item.grams,
+                    kcal: sum.kcal + item.kcal,
+                    fat: sum.fat + item.fat,
+                    protein: sum.protein + item.protein,
+                    carbs: sum.carbs + item.carbs
+                }
+            }, { grams: 0, kcal: 0, fat: 0, protein: 0, carbs: 0 })
+        }
     }
 })
