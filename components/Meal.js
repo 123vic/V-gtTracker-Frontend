@@ -23,7 +23,6 @@ props: {
       </li>
 
       <li class="list-group-item font-weight-bold">
-        <div>Total vægt: {{ totals.grams.toFixed(0) }} g</div>
         <div>Kcal: {{ totals.kcal.toFixed(0) }}</div>
         <div>Protein: {{ totals.protein.toFixed(1) }} g</div>
         <div>Kulhydrat: {{ totals.carbs.toFixed(1) }} g</div>
