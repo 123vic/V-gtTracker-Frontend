@@ -30,14 +30,14 @@
       </div>
 
       <div class="col-md-5">
-        <meal :meals="meal" :totals="SumPlate"></meal>
+        <meal :meals="meal" :totals="SumPlate" @remove-item="removeIngredient"></meal>
       <div class="input-group mb-3" v-if="meal.length">
         <input v-model="mealName" type="text" placeholder="Indtast måltidets navn">
         <div class="input-group-append">
           <button @click="saveMeal">Gem måltid</button>
         </div>
       </div>
-       <saved-meals :saved-meals="savedMeals"></saved-meals>
+       <saved-meals :saved-meals="savedMeals" @delete-meal="deleteSavedMeal"></saved-meals>
       </div>
      </div>
 
@@ -61,10 +61,15 @@
     @total-protein-updated="updateTotalProtein"
     @total-carbohydrate-updated="updateTotalCarbohydrate">
   </calculator>
-
-    </div>
-
-   </div>
+</div>
+  <confirm-modal 
+    :show="confirmShow"
+    title="Bekræft sletning"
+    :message="confirmMessage"
+    @confirm="confirmDelete"
+    @cancel="cancelDelete">
+  </confirm-modal>
+</div>
 
 
     <!-- Import App -->
@@ -79,6 +84,7 @@
     <script src="./components/NavBar.js"></script>
     <script src="./components/Forside.js"></script>
     <script src="./components/SavedMeals.js"></script>
+    <script src="./components/ConfirmModal.js"></script>
 
     <!-- Mount App -->
     <script>

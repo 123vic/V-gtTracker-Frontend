@@ -17,6 +17,9 @@ const app = Vue.createApp({
             meal: [],
             mealName: '',
             savedMeals: [],
+            confirmshow: false,
+            confirmMessage: '',
+            pendingDelete: null
         }
     },
     methods: {
@@ -79,6 +82,35 @@ const app = Vue.createApp({
         })
         this.mealName = ''
         this.meal = []
+        },
+        removeIngredient(index) {
+            const item = this.meal[index]
+            if (!item) return
+            this.confirmMessage = 'Vil du slette "' + item.name + '" fra tallerkenen?'
+            this.pendingDelete = { type: 'ingredient', index: index }
+            this.confirmShow = true
+        },
+        deleteSavedMeal(index) {
+            const saved = this.savedMeals[index]
+            if (!saved) return
+            this.confirmMessage = 'Vil du slette måltidet "' + saved.name + '"?'
+            this.pendingDelete = { type: 'meal', index: index }
+            this.confirmShow = true
+        },
+        confirmDelete() {
+            if (this.pendingDelete) {
+                if (this.pendingDelete.type === 'ingredient') {
+                    this.meal.splice(this.pendingDelete.index, 1)
+                } else {
+                    this.savedMeals.splice(this.pendingDelete.index, 1)
+                }
+            }
+            this.cancelDelete()
+        },
+        cancelDelete() {
+            this.confirmShow = false
+            this.pendingDelete = null
+            this.confirmMessage = ''
         }
     },
     computed: {
