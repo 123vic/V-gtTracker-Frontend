@@ -31,6 +31,13 @@
 
       <div class="col-md-5">
         <meal :meals="meal" :totals="SumPlate"></meal>
+      <div class="input-group mb-3" v-if="meal.length">
+        <input v-model="mealName" type="text" placeholder="Indtast måltidets navn">
+        <div class="input-group-append">
+          <button @click="saveMeal">Gem måltid</button>
+        </div>
+      </div>
+       <saved-meals :saved-meals="savedMeals"></saved-meals>
       </div>
      </div>
 
@@ -71,6 +78,7 @@
     <script src="./components/Meal.js"></script>
     <script src="./components/NavBar.js"></script>
     <script src="./components/Forside.js"></script>
+    <script src="./components/SavedMeals.js"></script>
 
     <!-- Mount App -->
     <script>

@@ -74,14 +74,13 @@ const app = Vue.createApp({
           saveMeal() {
         this.savedMeals.push({
             name: this.mealName,
-            total: { ...this.SumPlate }
+            items: [...this.meal],
+            totals: { ...this.SumPlate }
         })
         this.mealName = ''
         this.meal = []
         }
     },
-},
-
     computed: {
         myComputed() {
             return ''
