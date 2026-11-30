@@ -2,6 +2,7 @@ const app = Vue.createApp({
     data() {
         return {
             intro: 'VægtTracker',
+            page: 'home',
             barcode: '',
             weight: 0.0,
             caloriesPer100g: 0.0,
