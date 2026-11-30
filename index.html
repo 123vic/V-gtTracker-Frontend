@@ -61,10 +61,15 @@
     @total-protein-updated="updateTotalProtein"
     @total-carbohydrate-updated="updateTotalCarbohydrate">
   </calculator>
-
-    </div>
-
-   </div>
+</div>
+  <confirm-modal 
+    :show="confirmShow"
+    title="Bekræft sletning"
+    :message="confirmMessage"
+    @confirm="confirmDelete"
+    @cancel="cancelDelete">
+  </confirm-modal>
+</div>
 
 
     <!-- Import App -->
@@ -79,6 +84,7 @@
     <script src="./components/NavBar.js"></script>
     <script src="./components/Forside.js"></script>
     <script src="./components/SavedMeals.js"></script>
+    <script src="./components/ConfirmModal.js"></script>
 
     <!-- Mount App -->
     <script>
