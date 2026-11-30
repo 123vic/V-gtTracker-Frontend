@@ -14,7 +14,9 @@ const app = Vue.createApp({
             totalFat: 0.0,
             totalProtein: 0.0,
             totalCarbohydrate: 0.0,
-            meal: []
+            meal: [],
+            mealName: '',
+            savedMeals: [],
         }
     },
     methods: {
@@ -68,6 +70,15 @@ const app = Vue.createApp({
            protein: this.totalProtein,
            carbs: this.totalCarbohydrate
         })
+          },
+          saveMeal() {
+        this.savedMeals.push({
+            name: this.mealName,
+            total: { ...this.SumPlate }
+        })
+        this.mealName = ''
+        this.meal = []
+        }
     },
 },
 
