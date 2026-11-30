@@ -9,6 +9,7 @@ props: {
       required: true
     },
   },
+  emits: ['remove-item',],
   template:
   /*html*/
   `
@@ -20,6 +21,7 @@ props: {
     <ul class="list-group list-group-flush" v-if="meals.length">
       <li class="list-group-item" v-for="(item, index) in meals" :key="index">
         {{ item.name }} – {{ item.grams.toFixed(0) }} g
+        <button @click="$emit('remove-item', index)">Slet</button>
       </li>
 
       <li class="list-group-item font-weight-bold">

@@ -2,7 +2,7 @@ app.component('SavedMeals', {
   props: {
     savedMeals: { type: Array, required: true }
   },
-
+emits: ['delete-meal'],
   template: /*html*/ `
   <div class="card card-olive mb-3">
     <div class="card-body">
