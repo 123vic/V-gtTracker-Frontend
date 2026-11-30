@@ -79,6 +79,12 @@ const app = Vue.createApp({
         })
         this.mealName = ''
         this.meal = []
+        },
+        removeIngredient(index) {
+        this.meal.splice(index, 1)
+        },
+        deleteSavedMeal(index) {
+        this.savedMeals.splice(index, 1)
         }
     },
     computed: {
