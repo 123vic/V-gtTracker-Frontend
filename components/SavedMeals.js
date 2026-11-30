@@ -18,6 +18,7 @@ emits: ['delete-meal'],
           K {{ saved.totals.carbs.toFixed(1) }} ·
           F {{ saved.totals.fat.toFixed(1) }}
         </div>
+        <button @click="$emit('delete-meal', index)">Slet</button>
       </li>
     </ul>
   </div>
