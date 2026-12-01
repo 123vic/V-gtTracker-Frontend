@@ -2,7 +2,7 @@ app.component('SavedMeals', {
   props: {
     savedMeals: { type: Array, required: true }
   },
-emits: ['delete-meal'],
+emits: ['delete-meal', 'edit-meal'],
   template: /*html*/ `
   <div class="card card-olive mb-3">
     <div class="card-body">
@@ -18,6 +18,7 @@ emits: ['delete-meal'],
           K {{ saved.totals.carbs.toFixed(1) }} ·
           F {{ saved.totals.fat.toFixed(1) }}
         </div>
+        <button @click="$emit('edit-meal', index)">Rediger</button>
         <button @click="$emit('delete-meal', index)">Slet</button>
       </li>
     </ul>

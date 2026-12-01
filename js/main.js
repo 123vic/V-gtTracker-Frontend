@@ -19,7 +19,8 @@ const app = Vue.createApp({
             savedMeals: [],
             confirmshow: false,
             confirmMessage: '',
-            pendingDelete: null
+            pendingDelete: null,
+            editingIndex: null,
         }
     },
     methods: {
@@ -75,14 +76,24 @@ const app = Vue.createApp({
         })
           },
           saveMeal() {
-        this.savedMeals.push({
-            name: this.mealName,
-            items: [...this.meal],
-            totals: { ...this.SumPlate }
-        })
-        this.mealName = ''
-        this.meal = []
-        },
+            if (!this.mealName.trim() || this.meal.length === 0) return
+
+            const mealData = {
+                name: this.mealName.trim(),
+                items: this.meal.map(item => ({ ...item })),
+                totals: { ...this.SumPlate }
+            }
+
+            if (this.editingIndex !== null) {
+                this.savedMeals.splice(this.editingIndex, 1, mealData)   
+                this.editingIndex = null
+                } else {
+                    this.savedMeals.push(mealData)                           
+                    }
+
+                    this.mealName = ''
+                    this.meal = []
+                },
         removeIngredient(index) {
             const item = this.meal[index]
             if (!item) return
@@ -111,6 +122,18 @@ const app = Vue.createApp({
             this.confirmShow = false
             this.pendingDelete = null
             this.confirmMessage = ''
+        },
+        editSavedMeal(index) {
+            const saved = this.savedMeals[index]
+            if (!saved) return
+            this.mealName = saved.name
+            this.meal = [...saved.items]
+            this.editingIndex = index
+        },
+        cancelEdit() {
+            this.mealName = ''
+            this.meal = []
+            this.editingIndex = null
         }
     },
     computed: {

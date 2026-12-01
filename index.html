@@ -35,9 +35,10 @@
         <input v-model="mealName" type="text" placeholder="Indtast måltidets navn">
         <div class="input-group-append">
           <button @click="saveMeal">Gem måltid</button>
+          <button v-if="editingIndex !== null" @click="cancelEdit">Annuller redigering</button>
         </div>
       </div>
-       <saved-meals :saved-meals="savedMeals" @delete-meal="deleteSavedMeal"></saved-meals>
+       <saved-meals :saved-meals="savedMeals" @delete-meal="deleteSavedMeal" @edit-meal="editSavedMeal"></saved-meals>
       </div>
      </div>
 
