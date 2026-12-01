@@ -15,6 +15,106 @@
       <p class="text-center mt-5" v-else>Siden kommer senere.</p>
     </div>
 
+<div class="calc-page" v-show="page === 'calculator'">
+  <div class="row">
+
+    <!-- VENSTRE -->
+    <div class="col-lg-6 mb-4">
+
+      <!-- Søgning -->
+      <section class="panel mb-4">
+        <Foodsearchbar @barcode="recieveBarcode"></Foodsearchbar>
+
+        <div class="result-scroll" v-if="productInfo">
+          <div class="result-chip">
+            {{ productInfo.name }}
+            <small class="d-block">{{ productInfo.brand }}</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vægt + indhold -->
+      <section class="panel">
+        <div class="weight-box">
+          <small class="d-block text-muted">Mål</small>
+          {{ Number(weight).toFixed(0) }} g
+        </div>
+        <div class="text-center my-3">
+          <Weight @weight-updated="updateWeight"></Weight>
+        </div>
+
+        <div class="content-box">
+          <inhold v-if="barcode" :barcode="barcode"
+                  @product-info="updateproductInfo"
+                  @add-to-meal="addToMeal"></inhold>
+
+          <calculator
+            v-if="productInfo"
+            :weight="weight"
+            :calories-per-100g="productInfo.caloriesPer100g"
+            :protein="protein"
+            :fat="fat"
+            :carbohydrate="carbohydrate"
+            @total-kcal-updated="updateTotalKcal"
+            @total-fat-updated="updateTotalFat"
+            @total-protein-updated="updateTotalProtein"
+            @total-carbohydrate-updated="updateTotalCarbohydrate">
+          </calculator>
+        </div>
+      </section>
+    </div>
+
+    <!-- HØJRE -->
+    <div class="col-lg-6 mb-4">
+      <section class="panel panel-right">
+        <meal :meals="meal" :totals="SumPlate"
+              @remove-item="removeIngredient"
+              ></meal>
+
+        <div class="input-group mt-3" v-if="meal.length">
+          <input v-model="mealName" type="text" class="form-control"
+                 placeholder="Indtast måltidets navn">
+          <div class="input-group-append">
+               <button class="btn-save flex-fill" @click="saveMeal">
+                  {{ editingIndex !== null ? 'Opdater måltid' : 'Gem måltid' }}
+                </button>
+            <button class="btn btn-secondary ml-2" v-if="editingIndex !== null" @click="cancelEdit">Annuller</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- BUND: gemte måltider -->
+  <div class="row">
+    <div class="col-12">
+      <section class="panel">
+        <saved-meals :saved-meals="savedMeals"
+                     @delete-meal="deleteSavedMeal"
+                     @edit-meal="editSavedMeal"></saved-meals>
+      </section>
+    </div>
+  </div>
+</div>
+  <confirm-modal 
+    :show="confirmShow"
+    title="Bekræft sletning"
+    :message="confirmMessage"
+    @confirm="confirmDelete"
+    @cancel="cancelDelete">
+  </confirm-modal>
+</div>
+
+
+    <!-- Import App -->
+    <script src="./js/main.js"></script>
+    <script src="./components/Food_Searchbar.js"></script>
+
+     <!-- Import Components -->
+    <script src="./components/Inhold.js"></script>
+    <script src="./components/Weight.js"></script>
+    <script src="./components/Calculator.js"></script>
+    <script src="./components/Meal.js"></script>
     <script>
       const app = Vue.createApp({
         data() {
