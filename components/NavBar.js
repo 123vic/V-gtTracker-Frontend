@@ -8,7 +8,9 @@ app.component('NavBar', {
       this.profilOpen = false
       this.$emit('navigate', page)
     },
-   
+   GoToPage(pagename){
+    window.location.href="{pagename}.html";
+   }
   },
   template: /*html*/ `
   <header class="vt-nav">
@@ -27,7 +29,7 @@ app.component('NavBar', {
     <button class="vt-link" @click="go('calculator')">Beregner</button>
     <span class="vt-title">VægtTracker</span>
     <button class="vt-link" @click="go('indstillinger')">Indstillinger</button>
-    <button class="vt-btn" @click="go('OpretProfil')">Opret bruger</button>
+    <button class="vt-btn" @click="GoToPage('OpretProfil')">Opret bruger</button>
     <button class="vt-btn" @click="go('login')">Log ind</button>
   </header>
   `

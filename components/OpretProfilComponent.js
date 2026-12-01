@@ -1,14 +1,36 @@
 app.component('opret-profil', {
 template:
 /*html*/
-`
-<div>
-    <input v-model="Username" placeholder="Indtast brugernavn">
-    <input v-model="Email" placeholder="Indtast email">
-    <input v-model="Password">
-    <input v-model="CheckPassword">
-    <button @click="CreateUser"></button>
-</div>
+`<div class="container mt-5">
+        <div class="card mx-auto p-4 shadow" style="max-width: 400px;">
+            <h2 class="text-center mb-4">Opret Profil</h2>
+            <div class="mb-3">
+                <label class="form">Profilnavn</label>
+                <input class="form-control"
+                type="text"
+                v-model="Username">
+            </div>
+        <div class="mb-3">
+            <label class="form-label">email</label>
+            <input class="form-control"
+            type="email" v-model="Email">
+        </div>
+            <div class="mb-3">
+                <label class="form-label">password</label>
+                <input class="form-control"
+                type="password" v-model="Password">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">genskriv password</label>
+                <input class="form-control"
+                type="password" v-model="CheckPassword">
+
+            </div>
+              <button class="btn btn-primary w-100"
+            @click="CreateUser"> opret profil
+        </button>
+        </div>
+    </div>
 `,
 data(){
         return {
@@ -33,6 +55,10 @@ data(){
             })
             .then(response => {
                 console.log(response.status)
+                this.Username="",
+                this.Email="",
+                this.Password="",
+                this.CheckPassword=""
             })
             
         }
