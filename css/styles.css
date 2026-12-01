@@ -243,3 +243,37 @@ body { background: var(--tan); }
   min-width: 60px;
   text-align: right;
 }
+
+.content-box {
+  border: none;
+  padding: 0;
+  min-height: 0;
+}
+
+.inhold-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.inhold-box {
+  flex: 1;
+  border: 2px solid var(--olive);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.panel .btn-add {
+  flex: 0 0 auto;
+  width: 110px;
+  min-height: 70px;
+  background: var(--olive);
+  color: #fff;
+  font-weight: bold;
+  border: 2px solid var(--olive);
+  border-radius: 12px;
+  padding: 8px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .2);
+}
+.panel .btn-add:hover { filter: brightness(0.92); }
