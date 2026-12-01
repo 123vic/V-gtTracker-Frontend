@@ -2,7 +2,6 @@ const app = Vue.createApp({
     data() {
         return {
             intro: 'VægtTracker',
-            page: 'home',
             barcode: '',
             weight: 0.0,
             caloriesPer100g: 0.0,
@@ -17,7 +16,7 @@ const app = Vue.createApp({
             meal: [],
             mealName: '',
             savedMeals: [],
-            confirmshow: false,
+            confirmShow: false,
             confirmMessage: '',
             pendingDelete: null,
             editingIndex: null,
@@ -136,6 +135,7 @@ const app = Vue.createApp({
             this.editingIndex = null
         },
 
+        
     },
     computed: {
         myComputed() {

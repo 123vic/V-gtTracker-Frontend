@@ -3,20 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <title>VægtTracker</title>
-    <!-- Import Styles -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="./css/styles.css" />
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&display=swap" rel="stylesheet">
-    <!-- Import Vue.js -->
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-    <!-- Import axios.js -->
-    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
   </head>
   <body>
-  <div id="app">
-    <nav-bar @navigate="page = $event"></nav-bar>
-    <forside v-if="page === 'home'" @navigate="page = $event"></forside>
-    <p class="text-center mt-5" v-if="!['home', 'calculator'].includes(page)">Siden kommer senere.</p>
+    <div id="app">
+      <nav-bar @navigate="page = $event"></nav-bar>
+      <forside v-if="page === 'home'"></forside>
+      <p class="text-center mt-5" v-else>Siden kommer senere.</p>
+    </div>
 
 <div class="calc-page" v-show="page === 'calculator'">
   <div class="row">
@@ -118,14 +115,17 @@
     <script src="./components/Weight.js"></script>
     <script src="./components/Calculator.js"></script>
     <script src="./components/Meal.js"></script>
+    <script>
+      const app = Vue.createApp({
+        data() {
+          return { page: 'home' }
+        }
+      })
+    </script>
     <script src="./components/NavBar.js"></script>
     <script src="./components/Forside.js"></script>
-    <script src="./components/SavedMeals.js"></script>
-    <script src="./components/ConfirmModal.js"></script>
-
-    <!-- Mount App -->
     <script>
-      const mountedApp = app.mount('#app')
+      app.mount('#app')
     </script>
   </body>
 </html>

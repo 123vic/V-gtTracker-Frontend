@@ -6,7 +6,7 @@ app.component('Forside', {
       <img class="vt-image" src="./images/forside.jpg" alt="Skål med friske grøntsager">
       <div class="vt-cta">
         <h1 class="vt-heading">Beregn dit måltid</h1>
-        <button class="vt-btn vt-btn-large" @click="$emit('navigate', 'calculator')">Beregn</button>
+        <a class="vt-btn vt-btn-large" href="./calculator.html">Beregn</a>
       </div>
     </section>
 
