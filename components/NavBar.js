@@ -8,7 +8,9 @@ app.component('NavBar', {
       this.profilOpen = false
       this.$emit('navigate', page)
     },
-   
+   GoToPage(pagename){
+    window.location.href="{pagename}.html";
+   }
   },
   template: /*html*/ `
   <header class="vt-nav">
