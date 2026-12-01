@@ -17,11 +17,11 @@ app.component('Foodsearchbar', {
     methods: {
         GetFood(){
             axios
-            .get('http://localhost:5109/getfood/' + this.searchterm)
+            .get('http://localhost:5109/search/' + this.searchterm)
             .then(response => {
                 console.log(response.status)
                 console.log(response.data)
-                this.barcode = response.data.barcodeId
+                this.barcode = response.data.barcode
                 searchterm=''
                 this.$emit('barcode',this.barcode)   
             })

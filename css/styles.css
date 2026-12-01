@@ -14,7 +14,8 @@ body { background: var(--tan); }
 .vt-title { flex: 1; text-align: center; }
 .vt-logo { background: none; border: none; border-radius: 50%; padding: 0; line-height: 0; cursor: pointer; }
 .vt-logo img { width: 48px; height: 48px; }
-.vt-link { background: none; border: none; padding: 4px; }
+.vt-link { background: none; border: none; padding: 4px; color: inherit; text-decoration: none; cursor: pointer; }
+.vt-link:hover { text-decoration: none; }
 .vt-dropdown { position: relative; }
 .vt-menu {
   position: absolute; top: 100%; left: 0; z-index: 10; min-width: 140px;
@@ -25,8 +26,9 @@ body { background: var(--tan); }
 .vt-btn {
   background: transparent; color: var(--olive); font-weight: bold;
   border: 2px solid var(--olive); border-radius: 8px; padding: 4px 14px;
-  box-shadow: 0 2px 5px rgba(0,0,0,.15);
+  box-shadow: 0 2px 5px rgba(0,0,0,.15); display: inline-block; text-decoration: none;
 }
+.vt-btn:hover { text-decoration: none; }
 .vt-btn-large { padding: 14px 36px; font-size: 18px; min-width: 160px; }
 .vt-btn-filled { background: var(--olive); color: #fff; }
 
