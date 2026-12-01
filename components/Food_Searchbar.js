@@ -1,30 +1,42 @@
 app.component('Foodsearchbar', {
-  template:
-  /*html*/`
-  <div>
-    
-  <input v-model="searchterm" placeholder="indtast madvare">
-  <button @click ="GetFood">Hent barcode</button>
-    
-    </div>`,
-   data(){
-        return{
-            foods:[],
-            searchterm:'',
-            barcode:''
-        }
-    },
-    methods: {
-        GetFood(){
-            axios
-            .get('http://localhost:5109/search/' + this.searchterm)
-            .then(response => {
-                console.log(response.status)
-                console.log(response.data)
-                this.barcode = response.data.barcode
-                searchterm=''
-                this.$emit('barcode',this.barcode)   
-            })
-        }
+  emits: ['barcode'],
+  data() {
+    return { searchterm: '', results: [], timer: null }
+  },
+  watch: {
+    searchterm(value) {
+      clearTimeout(this.timer)
+      if (value.trim().length < 1) {
+        this.results = []
+        return
+      }
+      this.timer = setTimeout(this.search, 300)
     }
+  },
+  methods: {
+    search() {
+      const term = this.searchterm.trim()
+      axios.get('http://localhost:5109/api/SimpleIngredient/search', { params: { term } })
+        .then(response => {
+          if (term === this.searchterm.trim()) this.results = response.data
+        })
+        .catch(error => console.error('Søgningen fejlede:', error))
+    },
+    select(food) {
+      this.$emit('barcode', food.barcode.trim())
+      this.searchterm = ''
+      this.results = []
+    }
+  },
+  template: /*html*/ `
+  <div class="mb-3">
+    <input class="form-control" v-model="searchterm" placeholder="Indtast madvare">
+    <div class="list-group">
+      <button type="button" class="list-group-item list-group-item-action"
+        v-for="food in results" :key="food.barcode" @click="select(food)">
+        {{ food.name }}
+      </button>
+    </div>
+  </div>
+  `
 })
