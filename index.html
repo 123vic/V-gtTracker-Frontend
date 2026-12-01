@@ -72,15 +72,15 @@
       <section class="panel panel-right">
         <meal :meals="meal" :totals="SumPlate"
               @remove-item="removeIngredient"
-              @update-weight="updateIngredientWeight"></meal>
+              ></meal>
 
         <div class="input-group mt-3" v-if="meal.length">
           <input v-model="mealName" type="text" class="form-control"
                  placeholder="Indtast måltidets navn">
           <div class="input-group-append">
-            <button class="btn-save" @click="saveMeal">
-              {{ editingIndex !== null ? 'Opdater måltid' : 'Gem måltid' }}
-            </button>
+               <button class="btn-save flex-fill" @click="saveMeal">
+                  {{ editingIndex !== null ? 'Opdater måltid' : 'Gem måltid' }}
+                </button>
             <button class="btn btn-secondary ml-2" v-if="editingIndex !== null" @click="cancelEdit">Annuller</button>
           </div>
         </div>

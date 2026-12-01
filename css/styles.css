@@ -184,3 +184,62 @@ body { background: var(--tan); }
   padding: 4px 12px;
 }
 .btn-edit:hover { background: #0a58ca; }
+
+/* ---------- Tallerken ---------- */
+.plate-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.plate-list {
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 6px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.plate-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #ccc;
+}
+.plate-row:last-child { border-bottom: none; }
+
+.plate-name { font-weight: 500; }
+
+.plate-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.plate-actions input {
+  width: 80px;
+  padding: 2px 6px;
+}
+
+.plate-line {
+  border-top: 2px solid #000;
+  margin: 24px auto;
+  width: 70%;
+}
+
+.plate-info {
+  text-align: center;
+}
+.plate-info h6 {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.save-row { margin-top: 20px; }
+
+.plate-grams {
+  font-weight: bold;
+  min-width: 60px;
+  text-align: right;
+}
