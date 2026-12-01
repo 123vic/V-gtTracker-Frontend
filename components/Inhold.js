@@ -42,29 +42,37 @@ app.component('Inhold', {
         
     addToMeal() {
       if (this.ingrediens) {
-        this.$emit('add-to-meal') 
+        this.$emit('add-to-meal', this.ingrediens)
       }
     }
   },
   template:
   /*html*/
   `
-  <div class="card card-olive w-75 mb-3" v-if="ingrediens">
-    <div class="card-body">
-      <h4 class="card-title">{{ ingrediens.name }}</h4>
-      <h6 class="card-subtitle mb-2 text-muted">{{ ingrediens.brand }}</h6>
-    </div>
-    <ul class="list-group list-group-flush">
-      <li class="list-group-item">{{ ingrediens.caloriesPer100g }} kcal pr. 100 g</li>
-      <li class="list-group-item">Protein: {{ ingrediens.proteinPer100g }} g</li>
-      <li class="list-group-item">Kulhydrat: {{ ingrediens.kulhydratPer100g }} g</li>
-      <li class="list-group-item">Fedt: {{ ingrediens.fedtPer100g }} g</li>
-    </ul>
-     <div class="card-body">
-      <button @click="addToMeal">
-        Tilføj til tallerken
-      </button>
+<div class="inhold-row" v-if="ingrediens">
+  <div class="inhold-box">
+    <h5 class="plate-header">Indholdsinformation</h5>
+    <div class="plate-list">
+      <div class="plate-row">
+        <span class="plate-name">Kcal pr. 100 g</span>
+        <span class="plate-grams">{{ ingrediens.caloriesPer100g }}</span>
+      </div>
+      <div class="plate-row">
+        <span class="plate-name">Protein</span>
+        <span class="plate-grams">{{ ingrediens.proteinPer100g }} g</span>
+      </div>
+      <div class="plate-row">
+        <span class="plate-name">Kulhydrat</span>
+        <span class="plate-grams">{{ ingrediens.kulhydratPer100g }} g</span>
+      </div>
+      <div class="plate-row">
+        <span class="plate-name">Fedt</span>
+        <span class="plate-grams">{{ ingrediens.fedtPer100g }} g</span>
+      </div>
     </div>
   </div>
+
+  <button class="btn-add" @click="addToMeal">Tilføj til tallerken</button>
+</div>
   `
 })

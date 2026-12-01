@@ -71,7 +71,7 @@ const app = Vue.createApp({
            kcal: this.totalKcal,
            fat: this.totalFat,
            protein: this.totalProtein,
-           carbs: this.totalCarbohydrate
+           carbs: this.totalCarbohydrate,
         })
           },
           saveMeal() {
@@ -134,6 +134,7 @@ const app = Vue.createApp({
             this.meal = []
             this.editingIndex = null
         },
+
         
     },
     computed: {

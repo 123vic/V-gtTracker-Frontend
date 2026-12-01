@@ -13,58 +13,95 @@
     <div id="app">
       <nav-bar></nav-bar>
 
-      <div class="container">
+      <div class="calc-page">
+  <div class="row">
+
+    <!-- VENSTRE -->
+    <div class="col-lg-6 mb-4">
+
+      <!-- Søgning -->
+      <section class="panel mb-4">
         <Foodsearchbar @barcode="recieveBarcode"></Foodsearchbar>
 
-        <div class="row">
-          <div class="col-md-4">
-            <inhold v-if="barcode" :barcode="barcode" :grams="Number(weight)"
-              @product-info="updateproductInfo"
-              @add-to-meal="addToMeal"></inhold>
-          </div>
-
-          <div class="col-md-5">
-            <meal :meals="meal" :totals="SumPlate" @remove-item="removeIngredient"></meal>
-            <div class="input-group mb-3" v-if="meal.length">
-              <input v-model="mealName" type="text" placeholder="Indtast måltidets navn">
-              <div class="input-group-append">
-                <button @click="saveMeal">Gem måltid</button>
-                <button v-if="editingIndex !== null" @click="cancelEdit">Annuller redigering</button>
-              </div>
-            </div>
-            <saved-meals :saved-meals="savedMeals" @delete-meal="deleteSavedMeal" @edit-meal="editSavedMeal"></saved-meals>
+        <div class="result-scroll" v-if="productInfo">
+          <div class="result-chip">
+            {{ productInfo.name }}
+            <small class="d-block">{{ productInfo.brand }}</small>
           </div>
         </div>
+      </section>
 
-        <p v-if="productInfo">Product Info: {{ productInfo.caloriesPer100g }} kcal</p>
-        <p>Current Weight: {{ weight }} g</p>
-        <p>Current Protein: {{ protein }}</p>
-        <p>Current Fat: {{ fat }}</p>
-        <p>Current Carbohydrate: {{ carbohydrate }}</p>
-        <Weight @weight-updated="updateWeight"></Weight>
+      <!-- Vægt + indhold -->
+      <section class="panel">
+        <div class="weight-box">
+          <small class="d-block text-muted">Mål</small>
+          {{ Number(weight).toFixed(0) }} g
+        </div>
+        <div class="text-center my-3">
+          <Weight @weight-updated="updateWeight"></Weight>
+        </div>
 
-        <calculator
-          v-if="productInfo"
-          :weight="weight"
-          :calories-per-100g="productInfo.caloriesPer100g"
-          :protein="protein"
-          :fat="fat"
-          :carbohydrate="carbohydrate"
-          @total-kcal-updated="updateTotalKcal"
-          @total-fat-updated="updateTotalFat"
-          @total-protein-updated="updateTotalProtein"
-          @total-carbohydrate-updated="updateTotalCarbohydrate">
-        </calculator>
-      </div>
+        <div class="content-box">
+          <inhold v-if="barcode" :barcode="barcode"
+                  @product-info="updateproductInfo"
+                  @add-to-meal="addToMeal"></inhold>
 
-      <confirm-modal
-        :show="confirmShow"
-        title="Bekræft sletning"
-        :message="confirmMessage"
-        @confirm="confirmDelete"
-        @cancel="cancelDelete">
-      </confirm-modal>
+          <calculator
+            v-if="productInfo"
+            :weight="weight"
+            :calories-per-100g="productInfo.caloriesPer100g"
+            :protein="protein"
+            :fat="fat"
+            :carbohydrate="carbohydrate"
+            @total-kcal-updated="updateTotalKcal"
+            @total-fat-updated="updateTotalFat"
+            @total-protein-updated="updateTotalProtein"
+            @total-carbohydrate-updated="updateTotalCarbohydrate">
+          </calculator>
+        </div>
+      </section>
     </div>
+
+    <!-- HØJRE -->
+    <div class="col-lg-6 mb-4">
+      <section class="panel panel-right">
+        <meal :meals="meal" :totals="SumPlate"
+              @remove-item="removeIngredient"
+              ></meal>
+
+        <div class="input-group mt-3" v-if="meal.length">
+          <input v-model="mealName" type="text" class="form-control"
+                 placeholder="Indtast måltidets navn">
+          <div class="input-group-append">
+               <button class="btn-save flex-fill" @click="saveMeal">
+                  {{ editingIndex !== null ? 'Opdater måltid' : 'Gem måltid' }}
+                </button>
+            <button class="btn btn-secondary ml-2" v-if="editingIndex !== null" @click="cancelEdit">Annuller</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- BUND: gemte måltider -->
+  <div class="row">
+    <div class="col-12">
+      <section class="panel">
+        <saved-meals :saved-meals="savedMeals"
+                     @delete-meal="deleteSavedMeal"
+                     @edit-meal="editSavedMeal"></saved-meals>
+      </section>
+    </div>
+  </div>
+</div>
+  <confirm-modal 
+    :show="confirmShow"
+    title="Bekræft sletning"
+    :message="confirmMessage"
+    @confirm="confirmDelete"
+    @cancel="cancelDelete">
+  </confirm-modal>
+</div>
 
     <script src="./js/main.js"></script>
     <script src="./components/Food_Searchbar.js"></script>
