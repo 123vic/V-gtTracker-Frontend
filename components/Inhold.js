@@ -42,14 +42,14 @@ app.component('Inhold', {
         
     addToMeal() {
       if (this.ingrediens) {
-        this.$emit('add-to-meal') 
+        this.$emit('add-to-meal', this.ingrediens)
       }
     }
   },
   template:
   /*html*/
   `
-  <div class="card card-olive w-75 mb-3" v-if="ingrediens">
+  <div class="card card-olive w-100 mb-3" v-if="ingrediens">
     <div class="card-body">
       <h4 class="card-title">{{ ingrediens.name }}</h4>
       <h6 class="card-subtitle mb-2 text-muted">{{ ingrediens.brand }}</h6>
