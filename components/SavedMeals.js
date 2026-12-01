@@ -18,8 +18,8 @@ emits: ['delete-meal', 'edit-meal'],
           K {{ saved.totals.carbs.toFixed(1) }} ·
           F {{ saved.totals.fat.toFixed(1) }}
         </div>
-        <button @click="$emit('edit-meal', index)">Rediger</button>
-        <button @click="$emit('delete-meal', index)">Slet</button>
+        <button class="btn btn-edit" @click="$emit('edit-meal', index)">Rediger</button>
+        <button class="btn btn-delete" @click="$emit('delete-meal', index)">Slet</button>
       </li>
     </ul>
   </div>

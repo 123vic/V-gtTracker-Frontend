@@ -50,10 +50,6 @@ app.component('Inhold', {
   /*html*/
   `
   <div class="card card-olive w-100 mb-3" v-if="ingrediens">
-    <div class="card-body">
-      <h4 class="card-title">{{ ingrediens.name }}</h4>
-      <h6 class="card-subtitle mb-2 text-muted">{{ ingrediens.brand }}</h6>
-    </div>
     <ul class="list-group list-group-flush">
       <li class="list-group-item">{{ ingrediens.caloriesPer100g }} kcal pr. 100 g</li>
       <li class="list-group-item">Protein: {{ ingrediens.proteinPer100g }} g</li>
