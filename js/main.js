@@ -134,7 +134,8 @@ const app = Vue.createApp({
             this.mealName = ''
             this.meal = []
             this.editingIndex = null
-        }
+        },
+        
     },
     computed: {
         myComputed() {
