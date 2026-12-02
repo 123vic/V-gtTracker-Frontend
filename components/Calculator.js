@@ -63,15 +63,8 @@ watch: {
     }
 },
 
-    template: /*html*/ `
-        <div>
-            <p>Vægt: {{ weight }} g</p>
-            <p>Kcal pr. 100 g: {{ caloriesPer100g }}</p>
-            <p>I alt: {{ totalKcal.toFixed(1) }} kcal</p>
-            <p>I alt: {{totalFat.toFixed(1) }} fat </p>
-            <p>I alt: {{ totalProtein.toFixed(1) }} Proteins</p>
-            <p>I alt: {{totalCarbohydrate.toFixed(1) }} Carbohydrates </p>
-            
-        </div>
+    template: /*html*/ 
+    `
+      
     `
 });
