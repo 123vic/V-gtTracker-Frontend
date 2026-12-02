@@ -9,7 +9,7 @@ app.component('NavBar', {
       this.$emit('navigate', page)
     },
    GoToPage(pagename){
-    window.location.href="{pagename}.html";
+    window.location.href=pagename;
    }
   },
   template: /*html*/ `
@@ -29,7 +29,7 @@ app.component('NavBar', {
     <a class="vt-link" href="./calculator.html">Beregner</a>
     <span class="vt-title">VægtTracker</span>
     <button class="vt-link" @click="go('indstillinger')">Indstillinger</button>
-    <button class="vt-btn"><a class="vt-link" href="./OpretProfil.html">Opret bruger</a></button>
+    <button class="vt-btn" @click="GoToPage('OpretProfil.html')">Opret bruger</a></button>
     <button class="vt-btn" @click="go('login')">Log ind</button>
   </header>
   `
