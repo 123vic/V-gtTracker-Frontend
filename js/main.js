@@ -15,7 +15,7 @@ const app = Vue.createApp({
             totalCarbohydrate: 0.0,
             meal: [],
             mealName: '',
-            savedMeals: [],
+            savedMeals: JSON.parse(localStorage.getItem('savedMeals') || '[]'),
             confirmShow: false,
             confirmMessage: '',
             pendingDelete: null,
@@ -66,12 +66,12 @@ const app = Vue.createApp({
            if (!this.productInfo) return
 
            this.meal.push({
-           name: this.productInfo.name,
-           grams: this.weight,
-           kcal: this.totalKcal,
-           fat: this.totalFat,
-           protein: this.totalProtein,
-           carbs: this.totalCarbohydrate,
+             name: this.productInfo.name,
+             grams: Number(this.weight),
+             kcal: Number(this.totalKcal),
+             fat: Number(this.totalFat),
+             protein: Number(this.totalProtein),
+             carbs: Number(this.totalCarbohydrate)
         })
           },
           saveMeal() {
@@ -126,7 +126,7 @@ const app = Vue.createApp({
             const saved = this.savedMeals[index]
             if (!saved) return
             this.mealName = saved.name
-            this.meal = [...saved.items]
+            this.meal = saved.items.map(item => ({ ...item }))
             this.editingIndex = index
         },
         cancelEdit() {
@@ -151,8 +151,25 @@ const app = Vue.createApp({
                 }
             }, { grams: 0, kcal: 0, fat: 0, protein: 0, carbs: 0 })
         }
+    },
+        watch: {
+        savedMeals: {
+            deep: true,
+            handler(value) {
+                localStorage.setItem('savedMeals', JSON.stringify(value))
+            }
+        }
+    },
+
+    created() {
+              const idx = localStorage.getItem('editMealIndex')
+              if (idx !== null) {
+                localStorage.removeItem('editMealIndex')
+                this.editSavedMeal(Number(idx))
+            }
+        }
     }
-});
+);
 app.config.globalProperties.$GoToPage = function (pagename) {
         return window.location.href=pagename
 };
