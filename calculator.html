@@ -24,7 +24,7 @@
         <Foodsearchbar @barcode="recieveBarcode"></Foodsearchbar>
 
         <div class="result-scroll" v-if="productInfo">
-          <div class="result-chip">
+          <div id="picked-ingredient" class="result-chip">
             {{ productInfo.name }}
             <small class="d-block">{{ productInfo.brand }}</small>
           </div>
