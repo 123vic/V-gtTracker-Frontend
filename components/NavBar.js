@@ -8,15 +8,12 @@ app.component('NavBar', {
       this.profilOpen = false
       this.$emit('navigate', page)
     },
-   GoToPage(pagename){
-    window.location.href=pagename;
-   }
   },
   template: /*html*/ `
   <header class="vt-nav">
-    <a class="vt-logo" href="./index.html" aria-label="Gå til forsiden">
-      <img src="./images/logo.svg" alt="VægtTracker logo">
-    </a>
+    <button class="vt-btn" @click="$GoToPage('index.html')" aria-label="Gå til forsiden">
+    <img src="./images/logo.svg" alt="VægtTracker logo">
+    </button>
 
     <div class="vt-dropdown">
       <button class="vt-link" @click="profilOpen = !profilOpen">Brugerprofil ▾</button>
@@ -26,11 +23,11 @@ app.component('NavBar', {
       </div>
     </div>
 
-    <a class="vt-link" href="./calculator.html">Beregner</a>
+    <button class="vt-btn" @click="$GoToPage('calculator.html')">Beregner</button>
     <span class="vt-title">VægtTracker</span>
     <button class="vt-link" @click="go('indstillinger')">Indstillinger</button>
-    <button class="vt-btn" @click="GoToPage('OpretProfil.html')">Opret bruger</a></button>
+    <button class="vt-btn" @click="$GoToPage('OpretProfil.html')">Opret bruger</button>
     <button class="vt-btn" @click="go('login')">Log ind</button>
   </header>
-  `
+  `,
 })

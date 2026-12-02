@@ -59,6 +59,7 @@ data(){
                 this.Email="",
                 this.Password="",
                 this.CheckPassword=""
+                
             })
             
         }

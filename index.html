@@ -11,17 +11,11 @@
   <body>
     <div id="app">
       <nav-bar @navigate="page = $event"></nav-bar>
-      <forside v-if="page === 'home'"></forside>
+      <forside></forside>
       <p class="text-center mt-5" v-else>Siden kommer senere.</p>
     </div>
 
-    <script>
-      const app = Vue.createApp({
-        data() {
-          return { page: 'home' }
-        }
-      })
-    </script>
+    <script src="./js/main.js"></script>
     <script src="./components/NavBar.js"></script>
     <script src="./components/Forside.js"></script>
     <script>

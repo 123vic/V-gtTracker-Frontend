@@ -133,9 +133,8 @@ const app = Vue.createApp({
             this.mealName = ''
             this.meal = []
             this.editingIndex = null
-        },
-
-        
+        }
+    
     },
     computed: {
         myComputed() {
@@ -153,4 +152,7 @@ const app = Vue.createApp({
             }, { grams: 0, kcal: 0, fat: 0, protein: 0, carbs: 0 })
         }
     }
-})
+});
+app.config.globalProperties.$GoToPage = function (pagename) {
+        return window.location.href=pagename
+};
