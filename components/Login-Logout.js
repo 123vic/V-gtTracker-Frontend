@@ -1,78 +1,122 @@
 app.component('LoginLogout', {
-  data() {
+  emits: ['login-success', 'logout'],
 
+  data() {
     return {
-     showLoginModal: false,
+      showLoginModal: false,
       email: '',
       password: '',
       errorMessage: '',
       isLoggedIn: !!sessionStorage.getItem('jwtToken')
-    }},
-template: /*html*/ `
- <button v-if="!isLoggedIn" class="vt-btn" @click="showLoginModal = true" >Log ind</button>
-  <button v-else class="vt-btn" @click="Logout"> Log ud </button>
-     <div
-    v-if="showLoginModal"
-    class="modal-backdrop-custom"
-    @click.self="showLoginModal = false"
-  >
-<div class="modal-box login-modal">
-      <button class="close-button" @click="showLoginModal = false">×</button>
+    };
+  },
 
-      <h2>Log ind</h2>
+  template: /*html*/ `
+    <button
+      v-if="!isLoggedIn"
+      class="vt-btn"
+      @click="showLoginModal = true"
+    >
+      Log ind
+    </button>
 
-<form @submit.prevent="login">
-  <label for="login-email">E-mail</label>
-  <input id="login-email" v-model="email" type="email" required>
+    <button
+      v-else
+      class="vt-btn"
+      @click="Logout"
+    >
+      Log ud
+    </button>
 
-  <label for="login-password">Adgangskode</label>
-  <input id="login-password" v-model="password" type="password" required>
+    <div
+      v-if="showLoginModal"
+      class="modal-backdrop-custom"
+      @click.self="showLoginModal = false"
+    >
+      <div class="modal-box login-modal">
+        <button
+          type="button"
+          class="close-button"
+          @click="showLoginModal = false"
+        >
+          ×
+        </button>
 
- <button class="login-submit" type="submit" @click="$LoginSucces">Log ind</button>
-</form>
+        <h2>Log ind</h2>
+
+        <form @submit.prevent="login">
+          <label for="login-email">E-mail</label>
+          <input
+            id="login-email"
+            v-model="email"
+            type="email"
+            required
+          >
+
+          <label for="login-password">Adgangskode</label>
+          <input
+            id="login-password"
+            v-model="password"
+            type="password"
+            required
+          >
+
+          <p v-if="errorMessage">{{ errorMessage }}</p>
+
+          <button class="login-submit" type="submit">
+            Log ind
+          </button>
+        </form>
+      </div>
     </div>
-</div>
+  `,
 
-<script src="js/main.js"></script>
-`,
-methods: {
+  methods: {
     login() {
       axios.post('http://localhost:5109/api/Auth/login', {
         email: this.email,
         password: this.password
-        })
-        
-        .then(response => {
-          const token = response.data.token;
-          const username = response.data.username
-          const email = response.data.email
-          sessionStorage.setItem('jwtToken', token);
-          sessionStorage.setItem('currentUsername',username)
-          sessionStorage.setItem('currentEmail', email)
-          this.showLoginModal = false;
-          this.errorMessage = '';
-          this.isLoggedIn = true
-          this.email = '',
-          this.password=''
-          console.log(response.data)
+      })
+      .then(response => {
+        console.log('Login-svar fra API:', response.data);
 
-        })
-        .catch(error => {
-          this.errorMessage = 'Ugyldig e-mail eller adgangskode.';
-        });
-      if(this.isLoggedIn == true){
+        const token = response.data.token;
+        const email = response.data.email || this.email;
 
-      }
+        // Bruger API'ets username, hvis det findes; ellers vises e-mailen.
+        const username =
+          response.data.username ||
+          response.data.userName ||
+          email;
 
+        sessionStorage.setItem('jwtToken', token);
+        sessionStorage.setItem('currentUsername', username);
+        sessionStorage.setItem('currentEmail', email);
+
+        this.$emit('login-success', username);
+
+        this.showLoginModal = false;
+        this.errorMessage = '';
+        this.isLoggedIn = true;
+        this.email = '';
+        this.password = '';
+      })
+      .catch(error => {
+        console.error('Login-fejl:', error);
+        this.errorMessage = 'Ugyldig e-mail eller adgangskode.';
+      });
     },
-    Logout(){
-      sessionStorage.removeItem('jwtToken')
-      sessionStorage.removeItem('currentUsername')
-      sessionStorage.removeItem('currentEmail')
+
+    Logout() {
+      sessionStorage.removeItem('jwtToken');
+      sessionStorage.removeItem('currentUsername');
+      sessionStorage.removeItem('currentEmail');
+
       this.isLoggedIn = false;
-      this.email = '',
-      this.password=''
+      this.email = '';
+      this.password = '';
+
+      this.$emit('logout');
     }
   }
 });
-

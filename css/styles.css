@@ -343,3 +343,8 @@ body { background: var(--tan); }
   line-height: 1;
   cursor: pointer;
 }
+
+.vt-user-email {
+  font-weight: bold;
+  color: inherit;
+}
