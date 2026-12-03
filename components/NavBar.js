@@ -3,6 +3,7 @@ app.component('NavBar', {
   data() {
     return { 
       profilOpen: false,
+      username: sessionStorage.getItem('currentUsername')
 
 
      }
@@ -19,6 +20,7 @@ app.component('NavBar', {
     <button class="vt-btn" @click="$GoToPage('index.html')" aria-label="Gå til forsiden">
     <img src="./images/logo.svg" alt="VægtTracker logo">
     </button>
+
 
     <div class="vt-dropdown">
       <button class="vt-link" @click="profilOpen = !profilOpen">Brugerprofil ▾</button>

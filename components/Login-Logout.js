@@ -5,11 +5,12 @@ app.component('LoginLogout', {
      showLoginModal: false,
       email: '',
       password: '',
-      errorMessage: ''
+      errorMessage: '',
+      isLoggedIn: !!sessionStorage.getItem('jwtToken')
     }},
 template: /*html*/ `
- <button class="vt-btn" @click="showLoginModal = true">Log ind</button>
-
+ <button v-if="!isLoggedIn" class="vt-btn" @click="showLoginModal = true" >Log ind</button>
+  <button v-else class="vt-btn" @click="Logout"> Log ud </button>
      <div
     v-if="showLoginModal"
     class="modal-backdrop-custom"
@@ -27,10 +28,12 @@ template: /*html*/ `
   <label for="login-password">Adgangskode</label>
   <input id="login-password" v-model="password" type="password" required>
 
- <button class="login-submit" type="submit">Log ind</button>
+ <button class="login-submit" type="submit" @click="$LoginSucces">Log ind</button>
 </form>
     </div>
 </div>
+
+<script src="js/main.js"></script>
 `,
 methods: {
     login() {
@@ -41,14 +44,34 @@ methods: {
         
         .then(response => {
           const token = response.data.token;
+          const username = response.data.username
+          const email = response.data.email
           sessionStorage.setItem('jwtToken', token);
+          sessionStorage.setItem('currentUsername',username)
+          sessionStorage.setItem('currentEmail', email)
           this.showLoginModal = false;
           this.errorMessage = '';
-            this.$emit('login-success');
+          this.isLoggedIn = true
+          this.email = '',
+          this.password=''
+          console.log(response.data)
+
         })
         .catch(error => {
           this.errorMessage = 'Ugyldig e-mail eller adgangskode.';
         });
+      if(this.isLoggedIn == true){
+
+      }
+
+    },
+    Logout(){
+      sessionStorage.removeItem('jwtToken')
+      sessionStorage.removeItem('currentUsername')
+      sessionStorage.removeItem('currentEmail')
+      this.isLoggedIn = false;
+      this.email = '',
+      this.password=''
     }
   }
 });
