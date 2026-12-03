@@ -1,7 +1,12 @@
 app.component('NavBar', {
   emits: ['navigate'],
   data() {
-    return { profilOpen: false }
+    return { 
+      profilOpen: false,
+
+
+     }
+
   },
   methods: {
     go(page) {
@@ -27,7 +32,10 @@ app.component('NavBar', {
     <span class="vt-title">VægtTracker</span>
     <button class="vt-link" @click="go('indstillinger')">Indstillinger</button>
     <button class="vt-btn" @click="$GoToPage('OpretProfil.html')">Opret bruger</button>
-    <button class="vt-btn" @click="go('login')">Log ind</button>
+    <login-logout></login-logout>
+
+    <script src="./components/Login-Logout.js"></script>
+</div>
   </header>
   `,
 })

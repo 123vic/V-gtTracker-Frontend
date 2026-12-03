@@ -20,6 +20,7 @@ const app = Vue.createApp({
             confirmMessage: '',
             pendingDelete: null,
             editingIndex: null,
+            LoggedIn: false,
         }
     },
     methods: {
