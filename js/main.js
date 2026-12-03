@@ -79,6 +79,9 @@ const app = Vue.createApp({
 
             const mealData = {
                 name: this.mealName.trim(),
+                date: this.editingIndex !== null
+                ? (this.savedMeals[this.editingIndex].date || new Date().toISOString())
+                : new Date().toISOString(),
                 items: this.meal.map(item => ({ ...item })),
                 totals: { ...this.SumPlate }
             }

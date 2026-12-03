@@ -279,3 +279,57 @@ body { background: var(--tan); }
   box-shadow: 0 2px 5px rgba(0, 0, 0, .2);
 }
 .panel .btn-add:hover { filter: brightness(0.92); }
+
+/* ---------- Historik ---------- */
+.hist-panel {
+  background: var(--tan);
+  border-radius: 48px;
+  padding: 24px 40px 40px;
+}
+.hist-title { text-align: center; font-size: 14px; margin-bottom: 8px; }
+.hist-day { font-size: 24px; margin: 8px 0 20px; }
+
+.hist-meal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 40px;
+}
+.hist-name-col { width: 200px; }
+.hist-name {
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 6px;
+  padding: 6px 10px;
+  text-align: center;
+  font-weight: bold;
+  box-shadow: 0 2px 5px rgba(0,0,0,.2);
+}
+.hist-actions { display: flex; gap: 6px; justify-content: center; margin-top: 8px; }
+
+.hist-card {
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 24px;
+  padding: 16px 20px;
+  min-width: 220px;
+  box-shadow: 0 3px 8px rgba(0,0,0,.25);
+}
+.hist-card h6 {
+  text-align: center;
+  border-bottom: 1px solid #000;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+.hist-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #000;
+  padding: 6px 0;
+}
+.hist-row:last-child { border-bottom: none; }
+.hist-nutri { text-align: center; }
+.hist-nutri small { display: block; text-align: left; }
+.hist-nutri div { margin-bottom: 8px; }
+
+.hist-sep { border-top: 2px solid #000; margin: 28px auto; width: 70%; }
