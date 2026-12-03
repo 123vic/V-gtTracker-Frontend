@@ -15,11 +15,13 @@ const app = Vue.createApp({
             totalCarbohydrate: 0.0,
             meal: [],
             mealName: '',
-            savedMeals: JSON.parse(localStorage.getItem('savedMeals') || '[]'),
+            savedMeals: [],
+            isLoggedIn: MealApi.isLoggedIn(),
             confirmShow: false,
             confirmMessage: '',
             pendingDelete: null,
             editingIndex: null,
+            editingId: null
         }
     },
     methods: {
@@ -75,27 +77,20 @@ const app = Vue.createApp({
         })
           },
           saveMeal() {
+            if (!this.isLoggedIn) { alert('Log ind for at gemme måltider'); return }
             if (!this.mealName.trim() || this.meal.length === 0) return
 
-            const mealData = {
-                name: this.mealName.trim(),
-                date: this.editingIndex !== null
-                ? (this.savedMeals[this.editingIndex].date || new Date().toISOString())
-                : new Date().toISOString(),
-                items: this.meal.map(item => ({ ...item })),
-                totals: { ...this.SumPlate }
-            }
+            const body = MealStorage.toBody(this.mealName, this.meal)
+            const request = this.editingId !== null
+            ? MealApi.update(this.editingId, body)
+            : MealApi.create(body)
 
-            if (this.editingIndex !== null) {
-                this.savedMeals.splice(this.editingIndex, 1, mealData)   
-                this.editingIndex = null
-                } else {
-                    this.savedMeals.push(mealData)                           
-                    }
-
-                    this.mealName = ''
-                    this.meal = []
-                },
+            request.then(() => {
+                this.mealName = ''
+                this.meal = []
+                this.editingId = null
+            }).catch(() => alert('Måltidet kunne ikke gemmes'))
+        },
         removeIngredient(index) {
             const item = this.meal[index]
             if (!item) return
@@ -126,12 +121,12 @@ const app = Vue.createApp({
             this.confirmMessage = ''
         },
         editSavedMeal(index) {
-            const saved = this.savedMeals[index]
+            const saved = this.savedMeals.find(m => m.id === id)
             if (!saved) return
             this.mealName = saved.name
-            this.meal = saved.items.map(item => ({ ...item }))
-            this.editingIndex = index
-        },
+            this.meal = saved.items.map(i => ({ ...i }))
+            this.editingId = id
+},
         cancelEdit() {
             this.mealName = ''
             this.meal = []
@@ -155,24 +150,17 @@ const app = Vue.createApp({
             }, { grams: 0, kcal: 0, fat: 0, protein: 0, carbs: 0 })
         }
     },
-        watch: {
-        savedMeals: {
-            deep: true,
-            handler(value) {
-                localStorage.setItem('savedMeals', JSON.stringify(value))
-            }
-        }
-    },
 
     created() {
-              const idx = localStorage.getItem('editMealIndex')
-              if (idx !== null) {
-                localStorage.removeItem('editMealIndex')
-                this.editSavedMeal(Number(idx))
-            }
-        }
+    const editId = new URLSearchParams(location.search).get('edit')
+    if (this.isLoggedIn && editId) {
+        MealApi.getAll().then(list => {
+            this.savedMeals = list
+            this.editSavedMeal(Number(editId))
+        })
     }
-);
+},
+});
 app.config.globalProperties.$GoToPage = function (pagename) {
         return window.location.href=pagename
 };

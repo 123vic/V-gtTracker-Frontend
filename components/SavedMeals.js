@@ -41,8 +41,8 @@ app.component('SavedMeals', {
           <div class="hist-name-col">
             <div class="hist-name">{{ entry.meal.name }}</div>
             <div class="hist-actions">
-              <button class="btn-edit" @click="$emit('edit-meal', entry.index)">Rediger</button>
-              <button class="btn-delete" @click="$emit('delete-meal', entry.index)">Slet</button>
+            <button class="btn-edit" @click="$emit('edit-meal', entry.meal.id)">Rediger</button>
+            <button class="btn-delete" @click="$emit('delete-meal', entry.meal.id)">Slet</button>
             </div>
           </div>
 

@@ -1,39 +1,35 @@
 const app = Vue.createApp({
     data() {
         return {
-            savedMeals: JSON.parse(localStorage.getItem('savedMeals') || '[]'),
+            savedMeals: [],
+            isLoggedIn: MealApi.isLoggedIn(),
             confirmShow: false,
             confirmMessage: '',
-            pendingIndex: null
+            pendingId: null
         }
     },
+    created() { if (this.isLoggedIn) this.loadMeals() },
     methods: {
-        deleteSavedMeal(index) {
-            const saved = this.savedMeals[index]
+        loadMeals() { MealApi.getAll().then(list => { this.savedMeals = list }) },
+        deleteSavedMeal(id) {
+            const saved = this.savedMeals.find(m => m.id === id)
             if (!saved) return
             this.confirmMessage = 'Vil du slette måltidet "' + saved.name + '"?'
-            this.pendingIndex = index
+            this.pendingId = id
             this.confirmShow = true
         },
         confirmDelete() {
-            if (this.pendingIndex !== null) {
-                this.savedMeals.splice(this.pendingIndex, 1)
-                localStorage.setItem('savedMeals', JSON.stringify(this.savedMeals))
+            if (this.pendingId !== null) {
+                MealApi.remove(this.pendingId).then(() => this.loadMeals())
             }
             this.cancelDelete()
         },
         cancelDelete() {
             this.confirmShow = false
-            this.pendingIndex = null
+            this.pendingId = null
             this.confirmMessage = ''
         },
-        editSavedMeal(index) {
-            localStorage.setItem('editMealIndex', index)
-            window.location.href = 'calculator.html'
-        }
+        editSavedMeal(id) { window.location.href = 'calculator.html?edit=' + id }
     }
 });
-
-app.config.globalProperties.$GoToPage = function (pagename) {
-    window.location.href = pagename
-};
+app.config.globalProperties.$GoToPage = p => { window.location.href = p }
