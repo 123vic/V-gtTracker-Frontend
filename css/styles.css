@@ -333,6 +333,11 @@ body { background: var(--tan); }
 .hist-nutri div { margin-bottom: 8px; }
 
 .hist-sep { border-top: 2px solid #000; margin: 28px auto; width: 70%; }
+
+.hist-card {
+  min-width: 260px;
+  flex: 0 0 260px;
+}
 /* Login-modal */
 .modal-box.login-modal {
   padding: 28px;
