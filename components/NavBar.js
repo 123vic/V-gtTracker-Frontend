@@ -32,7 +32,7 @@ app.component('NavBar', {
 
         <div class="vt-menu" v-if="profilOpen">
           <button class="vt-link" @click="go('profil')">Min profil</button>
-          <button class="vt-link" @click="go('historik')">Historik</button>
+          <button class="vt-link" @click="$GoToPage('historik.html')">Historik</button>
         </div>
       </div>
 

@@ -21,7 +21,7 @@ const app = Vue.createApp({
             confirmMessage: '',
             pendingDelete: null,
             editingIndex: null,
-            editingId: null
+            editingId: null,
             LoggedIn: false,
         }
     },
