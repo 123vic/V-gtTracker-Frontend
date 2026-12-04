@@ -1,5 +1,6 @@
 app.component('Forside', {
   emits: ['navigate'],
+  props: ['isLoggedIn'],
     data() {
     return {
       username: sessionStorage.getItem('currentUsername') || ''
@@ -21,8 +22,8 @@ app.component('Forside', {
     </section>
 
     <div class="vt-actions">
-      <button v-if="!username" class="vt-btn vt-btn-large vt-btn-filled" @click="$emit('navigate', 'login')">Log ind</button>
-      <button v-if="!username" class="vt-btn vt-btn-large" @click="$GoToPage('OpretProfil.html')">Opret bruger</button>
+      <button v-if="!isLoggedIn" class="vt-btn vt-btn-large vt-btn-filled" @click="$emit('navigate', 'login')">Log ind</button>
+      <button v-if="!isLoggedIn" class="vt-btn vt-btn-large" @click="$GoToPage('OpretProfil.html')">Opret bruger</button>
     </div>
   </main>
   `

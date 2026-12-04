@@ -20,7 +20,6 @@ const app = Vue.createApp({
             confirmShow: false,
             confirmMessage: '',
             pendingDelete: null,
-            editingIndex: null,
             editingId: null,
             LoggedIn: false,
         }
@@ -77,21 +76,25 @@ const app = Vue.createApp({
              carbs: Number(this.totalCarbohydrate)
         })
           },
-          saveMeal() {
-            if (!this.isLoggedIn) { alert('Log ind for at gemme måltider'); return }
-            if (!this.mealName.trim() || this.meal.length === 0) return
+saveMeal() {
+    if (!MealApi.isLoggedIn()) { alert('Log ind for at gemme måltider'); return }
+    if (!this.mealName.trim() || this.meal.length === 0) return
 
-            const body = MealStorage.toBody(this.mealName, this.meal)
-            const request = this.editingId !== null
-            ? MealApi.update(this.editingId, body)
-            : MealApi.create(body)
+    const body = MealStorage.toBody(this.mealName, this.meal)
+    const request = this.editingId !== null
+        ? MealApi.update(this.editingId, body)
+        : MealApi.create(body)
 
-            request.then(() => {
-                this.mealName = ''
-                this.meal = []
-                this.editingId = null
-            }).catch(() => alert('Måltidet kunne ikke gemmes'))
-        },
+    request.then(() => {
+        this.mealName = ''
+        this.meal = []
+        this.editingId = null
+        alert('Måltidet er gemt')
+    }).catch(err => {
+        console.error('Kunne ikke gemme:', err)
+        alert('Måltidet kunne ikke gemmes')
+    })
+},
         removeIngredient(index) {
             const item = this.meal[index]
             if (!item) return
@@ -121,29 +124,28 @@ const app = Vue.createApp({
             this.pendingDelete = null
             this.confirmMessage = ''
         },
-        editSavedMeal(index) {
-            const saved = this.savedMeals.find(m => m.id === id)
-            if (!saved) return
-            this.mealName = saved.name
-            this.meal = saved.items.map(i => ({ ...i }))
-            this.editingId = id
+editSavedMeal(id) {
+    const saved = this.savedMeals.find(m => m.id === id)
+    if (!saved) return
+    this.mealName = saved.name
+    this.meal = saved.items.map(i => ({ ...i }))
+    this.editingId = id
 },
-        cancelEdit() {
-            this.mealName = ''
-            this.meal = []
-            this.editingIndex = null
-        },
-
-        updateGrams({ index, grams }) {
-        const item = this.meal[index]
-        const factor = grams / item.grams
-
-        item.grams = grams
-        item.kcal *= factor
-        item.protein *= factor
-        item.carbs *= factor
-        item.fat *= factor
+cancelEdit() {
+    this.mealName = ''
+    this.meal = []
+    this.editingId = null
 },
+updateGrams({ index, grams }) {
+    const item = this.meal[index]
+    const factor = grams / item.grams
+
+    item.grams = grams
+    item.kcal *= factor
+    item.protein *= factor
+    item.carbs *= factor
+    item.fat *= factor
+}
     
     },
     computed: {

@@ -12,8 +12,13 @@
   </head>
   <body>
     <div id="app">
-      <nav-bar @navigate="page = $event"></nav-bar>
-      <forside></forside>
+<nav-bar
+  @navigate="page = $event"
+  @login-success="isLoggedIn = true"
+  @logout="isLoggedIn = false"
+></nav-bar>
+
+<forside :is-logged-in="isLoggedIn"></forside>
       <p class="text-center mt-5" v-else>Siden kommer senere.</p>
     </div>
 
