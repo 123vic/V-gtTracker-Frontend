@@ -45,7 +45,7 @@ emits: ['navigate', 'login-success', 'logout'],
         Indstillinger
       </button>
 
-      <button v-if="!username" class="vt-btn" @click="$GoToPage('OpretProfil.html')">
+      <button id="open-signup-button" v-if="!username" class="vt-btn" @click="$GoToPage('OpretProfil.html')">
         Opret bruger
       </button>
 
