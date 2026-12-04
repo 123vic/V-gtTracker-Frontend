@@ -25,13 +25,13 @@ app.component('NavBar', {
         <img src="./images/logo.svg" alt="VægtTracker logo">
       </button>
 
-      <div class="vt-dropdown">
+      <div v-if="username" class="vt-dropdown">
         <button class="vt-link" @click="profilOpen = !profilOpen">
           Brugerprofil ▾
         </button>
 
-        <div class="vt-menu" v-if="profilOpen">
-          <button class="vt-link" @click="go('profil')">Min profil</button>
+        <div v-if="profilOpen" class="vt-menu">
+          <button class="vt-link" @click="$GoToPage('minprofil.html')">Min profil</button>
           <button class="vt-link" @click="go('historik')">Historik</button>
         </div>
       </div>
@@ -46,7 +46,7 @@ app.component('NavBar', {
         Indstillinger
       </button>
 
-      <button class="vt-btn" @click="$GoToPage('OpretProfil.html')">
+      <button v-if="!username" class="vt-btn" @click="$GoToPage('OpretProfil.html')">
         Opret bruger
       </button>
 
