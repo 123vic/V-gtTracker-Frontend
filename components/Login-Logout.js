@@ -13,6 +13,7 @@ app.component('LoginLogout', {
 
   template: /*html*/ `
     <button
+      id="open-login-button"
       v-if="!isLoggedIn"
       class="vt-btn"
       @click="showLoginModal = true"
@@ -21,6 +22,7 @@ app.component('LoginLogout', {
     </button>
 
     <button
+      id="logout-button"
       v-else
       class="vt-btn"
       @click="Logout"
@@ -29,6 +31,7 @@ app.component('LoginLogout', {
     </button>
 
     <div
+      id="login-modal"
       v-if="showLoginModal"
       class="modal-backdrop-custom"
       @click.self="showLoginModal = false"
@@ -63,7 +66,7 @@ app.component('LoginLogout', {
 
           <p v-if="errorMessage">{{ errorMessage }}</p>
 
-          <button class="login-submit" type="submit">
+          <button id="login-submit" class="login-submit" type="submit">
             Log ind
           </button>
         </form>
