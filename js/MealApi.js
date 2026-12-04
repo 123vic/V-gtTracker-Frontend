@@ -8,6 +8,7 @@ const MealApi = {
 
     isLoggedIn() {
         return !!sessionStorage.getItem('jwtToken')
+        
     },
 
     getAll() {

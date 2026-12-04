@@ -16,7 +16,7 @@ const app = Vue.createApp({
             meal: [],
             mealName: '',
             savedMeals: [],
-            isLoggedIn: MealApi.isLoggedIn(),
+            isLoggedIn: !!sessionStorage.getItem('jwtToken'),
             confirmShow: false,
             confirmMessage: '',
             pendingDelete: null,
