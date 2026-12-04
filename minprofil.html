@@ -16,10 +16,22 @@
 <body>
 <div id="app">
     <nav-bar></nav-bar>
+      <div class="calc-page">
+    <historik></historik>
+  </div>
 </div>
-<script src="js/main.js"></script>
-<script src ="js/OpretProfil.js"></script>
-<script src="components/NavBar.js"></script>
-<script>const mountedApp = app.mount('#app') </script>
+
+<script>
+  const app = Vue.createApp({})
+  app.config.globalProperties.$GoToPage = p => { window.location.href = p }
+</script>
+<script src="./js/MealApi.js"></script>
+<script src="./components/MealStorage.js"></script>
+<script src="./components/NavBar.js"></script>
+<script src="./components/Login-Logout.js"></script>
+<script src="./components/SavedMeals.js"></script>
+<script src="./components/ConfirmModal.js"></script>
+<script src="./components/Historik.js"></script>
+<script>app.mount('#app')</script>
 </body>
 </html>
