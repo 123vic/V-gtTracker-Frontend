@@ -6,7 +6,7 @@ app.component('Weight', {
   },
   methods: {
     getWeight() {
-        axios.post('http://localhost:5109/api/Weight/save')
+        axios.post('https://weightapplication-eqbtc9cmajh8dsdt.swedencentral-01.azurewebsites.net/api/Weight/save')
         .then(response => {
             this.Weight = response.data.gram;
             this.$emit('weight-updated', this.Weight);

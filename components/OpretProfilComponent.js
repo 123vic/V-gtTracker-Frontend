@@ -47,7 +47,7 @@ data(){
             }
 
             axios
-            .post('http://localhost:5109/api/User/CreateUser',{
+            .post('https://weightapplication-eqbtc9cmajh8dsdt.swedencentral-01.azurewebsites.net/api/User/CreateUser',{
                 id: 0,
                 name: this.Username,
                 email: this.Email,
