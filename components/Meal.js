@@ -1,20 +1,13 @@
 app.component('Meal', {
-props: {
-    meals: {
-      type: Array,
-      required: true
-    },
-    totals: {
-      type: Object,
-      required: true
-    },
+  props: {
+    meals: { type: Array, required: true },
+    totals: { type: Object, required: true }
   },
   emits: ['remove-item'],
-  template:
-  /*html*/
-  `
-<div class="plate">
-    <h4 class="plate-header">Min Tallerken</h4>
+
+  template: /*html*/ `
+  <div class="plate">
+    <h4 class="plate-header">Min tallerken</h4>
 
     <div class="plate-list" v-if="meals.length">
       <div class="plate-row" v-for="(item, index) in meals" :key="index">
@@ -29,11 +22,8 @@ props: {
         </div>
         <div class="plate-actions">
           <span class="plate-grams">{{ Number(item.grams).toFixed(0) }} g</span>
-          <button class="btn btn-delete" @click="$emit('remove-item', index)">Slet</button>
+          <button class="btn-delete" @click="$emit('remove-item', index)">Slet</button>
         </div>
-      </div>
-    </div>
-         </div>
       </div>
     </div>
     <p v-else class="text-center text-muted">Tallerkenen er tom</p>

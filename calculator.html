@@ -69,16 +69,16 @@
               @remove-item="removeIngredient"
               ></meal>
 
-        <div class="input-group mt-3" v-if="meal.length">
-          <input v-model="mealName" type="text" class="form-control"
-                 placeholder="Indtast måltidets navn">
-          <div class="input-group-append">
-               <button class="btn-save flex-fill" @click="saveMeal">
-                  {{ editingIndex !== null ? 'Opdater måltid' : 'Gem måltid' }}
-                </button>
-            <button class="btn btn-secondary ml-2" v-if="editingIndex !== null" @click="cancelEdit">Annuller</button>
-          </div>
-        </div>
+<div class="save-row" v-if="meal.length">
+  <input v-model="mealName" type="text" class="form-control"
+         placeholder="Indtast måltidets navn">
+  <div class="d-flex mt-2">
+    <button class="btn-save flex-fill" @click="saveMeal">
+      {{ editingId !== null ? 'Opdater måltid' : 'Gem måltid' }}
+    </button>
+    <button class="btn btn-secondary ml-2" v-if="editingId !== null" @click="cancelEdit">Annuller</button>
+  </div>
+</div>
       </section>
     </div>
   </div>
@@ -112,6 +112,7 @@
     <script src="./components/NavBar.js"></script>
     <script src="./components/SavedMeals.js"></script>
     <script src="./components/ConfirmModal.js"></script>
+    <script src="./components/Login-Logout.js"></script>
     <script>
       app.mount('#app')
     </script>
