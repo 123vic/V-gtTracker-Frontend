@@ -30,8 +30,8 @@ app.component('Foodsearchbar', {
   },
   template: /*html*/ `
   <div class="mb-3">
-    <input class="form-control" v-model="searchterm" placeholder="Indtast madvare">
-    <div class="list-group">
+    <input id="ingredient-search" class="form-control" v-model="searchterm" placeholder="Indtast madvare">
+    <div id="ingredient-results" class="list-group">
       <button type="button" class="list-group-item list-group-item-action"
         v-for="food in results" :key="food.barcode" @click="select(food)">
         {{ food.name }}
