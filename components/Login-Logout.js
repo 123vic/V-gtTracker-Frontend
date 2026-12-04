@@ -76,7 +76,7 @@ app.component('LoginLogout', {
 
   methods: {
     login() {
-      axios.post('http://localhost:5109/api/Auth/login', {
+      axios.post('https://weightapplication-eqbtc9cmajh8dsdt.swedencentral-01.azurewebsites.net/api/Auth/login', {
         email: this.email,
         password: this.password
       })

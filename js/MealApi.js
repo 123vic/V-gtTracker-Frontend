@@ -1,5 +1,5 @@
 const MealApi = {
-    url: 'http://localhost:5109/api/Meal',
+    url: 'https://weightapplication-eqbtc9cmajh8dsdt.swedencentral-01.azurewebsites.net/api/Meal',
 
     headers() {
         const token = sessionStorage.getItem('jwtToken')
