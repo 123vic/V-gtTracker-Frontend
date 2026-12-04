@@ -16,7 +16,7 @@ app.component('Foodsearchbar', {
   methods: {
     search() {
       const term = this.searchterm.trim()
-      axios.get('http://localhost:5109/api/SimpleIngredient/search', { params: { term } })
+      axios.get('https://weightapplication-eqbtc9cmajh8dsdt.swedencentral-01.azurewebsites.net/api/SimpleIngredient/search', { params: { term } })
         .then(response => {
           if (term === this.searchterm.trim()) this.results = response.data
         })
