@@ -49,22 +49,19 @@ app.component('calculator', {
         },
 
 watch: {
-    totalKcal(value) {
-        this.$emit('total-kcal-updated', value);
-    },
-    totalFat(value) {
-        this.$emit('total-fat-updated', value);
-    },
-    totalProtein(value) {
-        this.$emit('total-protein-updated', value);
-    },
-    totalCarbohydrate(value) {
-        this.$emit('total-carbohydrate-updated', value);
-    }
+    totalKcal: { immediate: true, handler(value) { this.$emit('total-kcal-updated', value) } },
+    totalFat: { immediate: true, handler(value) { this.$emit('total-fat-updated', value) } },
+    totalProtein: { immediate: true, handler(value) { this.$emit('total-protein-updated', value) } },
+    totalCarbohydrate: { immediate: true, handler(value) { this.$emit('total-carbohydrate-updated', value) } }
 },
 
-    template: /*html*/ 
-    `
-      
-    `
+template: /*html*/ `
+  <div class="text-center my-2">
+    <h6>Næring for {{ Number(weight).toFixed(0) }} g</h6>
+    <div id="live-kcal">Kcal: {{ totalKcal.toFixed(0) }}</div>
+    <div>Protein: {{ totalProtein.toFixed(1) }} g</div>
+    <div>Kulhydrat: {{ totalCarbohydrate.toFixed(1) }} g</div>
+    <div>Fedt: {{ totalFat.toFixed(1) }} g</div>
+  </div>
+`
 });

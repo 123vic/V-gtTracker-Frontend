@@ -406,3 +406,4 @@ body { background: var(--tan); }
   font-weight: bold;
   color: inherit;
 }
+.panel input[type=range] { border: none; padding: 0; background: transparent; }

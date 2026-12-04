@@ -65,7 +65,7 @@ const app = Vue.createApp({
             this.totalCarbohydrate = newTotalCarbohydrate;
         },
         addToMeal() {
-           if (!this.productInfo) return
+           if (!this.productInfo || this.weight <= 0) return
 
            this.meal.push({
              name: this.productInfo.name,
@@ -135,6 +135,16 @@ cancelEdit() {
     this.mealName = ''
     this.meal = []
     this.editingId = null
+},
+updateGrams({ index, grams }) {
+    const item = this.meal[index]
+    const factor = grams / item.grams
+
+    item.grams = grams
+    item.kcal *= factor
+    item.protein *= factor
+    item.carbs *= factor
+    item.fat *= factor
 }
     
     },

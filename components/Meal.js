@@ -3,7 +3,15 @@ app.component('Meal', {
     meals: { type: Array, required: true },
     totals: { type: Object, required: true }
   },
-  emits: ['remove-item'],
+  emits: ['remove-item', 'update-grams'],
+
+  methods: {
+    changeGrams(index, event) {
+      const grams = Number(event.target.value)
+      if (grams > 0) this.$emit('update-grams', { index, grams })
+      else event.target.value = this.meals[index].grams.toFixed(0)
+    }
+  },
 
   template: /*html*/ `
   <div class="plate">
@@ -21,7 +29,8 @@ app.component('Meal', {
           </small>
         </div>
         <div class="plate-actions">
-          <span class="plate-grams">{{ Number(item.grams).toFixed(0) }} g</span>
+          <input type="number" min="1" class="plate-input" style="width: 80px"
+                 :value="item.grams.toFixed(0)" @change="changeGrams(index, $event)"> g
           <button class="btn-delete" @click="$emit('remove-item', index)">Slet</button>
         </div>
       </div>
