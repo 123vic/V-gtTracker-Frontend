@@ -40,6 +40,12 @@
         <div class="text-center my-3">
           <Weight @weight-updated="updateWeight"></Weight>
         </div>
+        <div class="mt-3">
+  <input id="weight-slider" type="range" class="custom-range"
+         min="0" max="2000" step="1" v-model.number="weight">
+  <input id="weight-input" type="number" class="form-control"
+         min="0" max="2000" v-model.number="weight">
+</div>
 
         <div class="content-box">
           <inhold v-if="barcode" :barcode="barcode"
@@ -66,8 +72,8 @@
     <div class="col-lg-6 mb-4">
       <section class="panel panel-right">
         <meal :meals="meal" :totals="SumPlate"
-              @remove-item="removeIngredient"
-              ></meal>
+      @remove-item="removeIngredient"
+      @update-grams="updateGrams"></meal>
 
         <div class="input-group mt-3" v-if="meal.length">
           <input v-model="mealName" type="text" class="form-control"
