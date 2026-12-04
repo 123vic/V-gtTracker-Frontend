@@ -20,6 +20,7 @@ const app = Vue.createApp({
             confirmMessage: '',
             pendingDelete: null,
             editingIndex: null,
+            LoggedIn: false,
         }
     },
     methods: {
@@ -155,4 +156,12 @@ const app = Vue.createApp({
 });
 app.config.globalProperties.$GoToPage = function (pagename) {
         return window.location.href=pagename
+};
+app.config.globalProperties.$LoginSucces = function(){
+    if(sessionStorage.getItem('jwtToken')!=null){
+        this.LoggedIn = true
+         console.log(sessionStorage.getItem('jwtToken'))
+    }
+    
+   
 };
