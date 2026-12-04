@@ -1,5 +1,5 @@
 app.component('NavBar', {
-  emits: ['navigate'],
+emits: ['navigate', 'login-success', 'logout'],
 
   data() {
     return {
@@ -50,11 +50,11 @@ app.component('NavBar', {
       </button>
 
       <span v-if="username">{{ username }}</span>
-
-      <login-logout
-        @login-success="username = $event"
-        @logout="username = ''"
-      ></login-logout>
+      
+<login-logout
+  @login-success="$emit('login-success', $event)"
+  @logout="$emit('logout')"
+></login-logout>
     </header>
   `
 });
