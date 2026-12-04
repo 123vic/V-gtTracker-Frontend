@@ -23,7 +23,7 @@ app.component('Inhold', {
   },
   methods: {
     getByBarcode() {
-      axios.get(`http://localhost:5109/api/Ingrediens/barcode/${this.barcode}`)
+      axios.get(`https://weightapplication-eqbtc9cmajh8dsdt.swedencentral-01.azurewebsites.net/api/Ingrediens/barcode/${this.barcode}`)
         .then(response => {
           this.ingrediens = response.data
           this.$emit('product-info', this.ingrediens)
